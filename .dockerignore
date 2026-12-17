@@ -1,0 +1,6 @@
+*
+!server.js
+!package*.json
+!test/
+!test/*.test.js
+!Dockerfile

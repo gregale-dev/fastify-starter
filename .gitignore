@@ -1,0 +1,5 @@
+node_modules/
+.gregale/
+.env*
+*.log
+.DS_Store
