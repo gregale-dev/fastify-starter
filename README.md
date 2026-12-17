@@ -30,7 +30,7 @@ sleep 35
 gregale app instances "$APP" --all
 ```
 
-The platform can answer the configured health path `/healthz` at the edge. The separate readiness route should return `{"ready":true}`. Avoid external monitors during this check. Wait until the current release has a parked instance and no resident one. Poll the instance list again if necessary. The idle setting is a threshold and parking can take several minutes. An old row marked parked is insufficient. A frozen resident instance differs from a parked one.
+The platform can answer the configured health path `/healthz` at the edge. The separate readiness route should return `{"ready":true}`. Avoid external monitors during this check. Wait until the current release has a parked instance and no resident one. If a resident instance remains, confirm that `$APP` names only the disposable demo, then use `gregale app park "$APP"` and check `gregale app instances "$APP" --all` again. This stops all demo instances. We used explicit parking to test wake behavior independently of idle timing. An old row marked parked is insufficient. A frozen resident instance differs from a parked one.
 
 ```sh
 node check-wake.js "$APP"
